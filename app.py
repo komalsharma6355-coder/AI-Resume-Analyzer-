@@ -83,14 +83,22 @@ st.markdown("""
 # Imports
 # --------------------------------
 
+
+# --------------------------------
+# Imports
+# --------------------------------
+
+import streamlit as st
+
 from pdf_reader import extract_text_from_pdf
-from utils.skill_extractor import extract_skills
-from utils.resume_score import calculate_resume_score
-from utils.job_predictor import predict_job_role
-from utils.ats_score import calculate_ats_score
-from utils.interview_questions import generate_interview_questions
-from utils.chart_generator import create_skill_chart
-from utils.report_generator import generate_report
+from skill_extractor import extract_skills
+from resume_score import calculate_resume_score
+from job_predictor import predict_job_role
+from ats_score import calculate_ats_score
+from interview_questions import generate_interview_questions
+from chart_generator import create_skill_chart
+from report_generator import generate_report
+
 
 
 # --------------------------------
@@ -394,7 +402,7 @@ if uploaded_file is not None:
         create_skill_chart(skills)
 
         st.image(
-            "assets/skills_chart.png",
+            "skills_chart.png",
             use_container_width=True
         )
 

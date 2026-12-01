@@ -1,10 +1,15 @@
+
 import pandas as pd
 import re
+from pathlib import Path
 
 
 def extract_skills(resume_text):
 
-    df = pd.read_csv("dataset/skills.csv")
+    # Load CSV from the same folder as this Python file
+    csv_path = Path(__file__).resolve().parent / "Skills.csv"
+
+    df = pd.read_csv(csv_path)
 
     skills = df["Skill"].dropna().tolist()
 
@@ -14,15 +19,14 @@ def extract_skills(resume_text):
 
     for skill in skills:
 
-        skill_lower = skill.lower().strip()
+        skill_lower = str(skill).lower().strip()
 
-        # Exact phrase/skill search
         pattern = r"(?<!\w)" + re.escape(skill_lower) + r"(?!\w)"
 
         if re.search(pattern, resume_text):
-            found_skills.append(skill.strip())
+            found_skills.append(str(skill).strip())
 
-    # Remove duplicates while preserving order
+    # Remove duplicates
     unique_skills = list(dict.fromkeys(found_skills))
 
     return unique_skills

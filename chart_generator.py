@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import random
+import os
 
 def create_skill_chart(skills):
 
@@ -27,6 +28,8 @@ def create_skill_chart(skills):
 
     plt.tight_layout()
 
-    plt.savefig("assets/skills_chart.png")
+    os.makedirs("assets", exist_ok=True)
+
+    plt.savefig("skills_chart.png")
 
     plt.close()

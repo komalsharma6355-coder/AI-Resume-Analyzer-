@@ -1,5 +1,7 @@
 # 🤖 AI Resume Analyzer
 
+https://qcedrsrhejwx2iybitnk74.streamlit.app/
+
 An AI-powered Resume Analyzer designed to help users analyze their resumes and understand their skills and professional profiles.
 
 ## ✨ Features

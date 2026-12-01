@@ -1,12 +1,20 @@
-# AI Resume Analyzer
+# 🤖 AI Resume Analyzer
 
-This project analyzes uploaded resumes using Machine Learning and NLP.
+An AI-powered Resume Analyzer designed to help users analyze their resumes and understand their skills and professional profiles.
 
-## Features
-
+## ✨ Features
 - Resume Upload
-- Skill Extraction
-- Resume Score
-- Missing Skills
-- Job Prediction
-- Interview Questions
+- Resume Analysis
+- Skills Identification
+- AI-Powered Insights
+
+## 🛠️ Technologies Used
+- Python
+- Streamlit
+- OpenAI API
+
+## 🎯 Objective
+To make resume analysis easier and help users improve their resumes using AI technology.
+
+## 👩‍💻 Author
+Komal Sharma

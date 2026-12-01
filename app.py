@@ -1,5 +1,13 @@
 import streamlit as st
+
+from pdf_reader import extract_text_from_pdf
+from skill_extractor import extract_skills
+from resume_score import calculate_resume_score
+from job_predictor import predict_job_role
+from ats_score import calculate_ats_score
 from interview_questions import generate_interview_questions
+from chart_generator import create_skill_chart
+from report_generator import generate_report
 
 # --------------------------------
 # Page Configuration
@@ -418,33 +426,37 @@ if uploaded_file is not None:
     # Interview Questions
     # --------------------------------
 
-st.divider()
 
-st.subheader("🎤 AI Interview Questions")
+    # --------------------------------
+    # Interview Questions
+    # --------------------------------
 
-if st.button("Generate Interview Questions"):
+    st.divider()
 
-    interview_questions = generate_interview_questions(
-        skills=skills,
-        resume_text=resume_text,
-        number_of_questions=10
-    )
+    st.subheader("🎤 AI Interview Questions")
 
-    st.session_state["interview_questions"] = interview_questions
+    if st.button("Generate Interview Questions"):
 
+        interview_questions = generate_interview_questions(
+            skills=skills,
+            resume_text=resume_text,
+            number_of_questions=10
+        )
 
-if "interview_questions" in st.session_state:
+        st.session_state["interview_questions"] = interview_questions
 
-    for i, item in enumerate(
-        st.session_state["interview_questions"],
-        start=1
-    ):
+    if "interview_questions" in st.session_state:
 
-        st.markdown(f"### Q{i}. {item['question']}")
+        for i, item in enumerate(
+            st.session_state["interview_questions"],
+            start=1
+        ):
 
-        st.caption(f"Related Skill: {item['skill']}")
+            st.markdown(f"### Q{i}. {item['question']}")
 
+            st.caption(f"Related Skill: {item['skill']}")
 
+    st.divider()
 
     # --------------------------------
     # PDF Report
@@ -478,6 +490,18 @@ if "interview_questions" in st.session_state:
 else:
 
     st.info("📄 Please Upload a Resume to Start Analysis")
+
+
+# --------------------------------
+# Footer
+# --------------------------------
+
+st.markdown("""
+<div class="footer">
+    🤖 AI Resume Analyzer | Built with Python, Streamlit & Machine Learning
+</div>
+""", unsafe_allow_html=True)
+
 
 
 # --------------------------------

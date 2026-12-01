@@ -2,9 +2,9 @@ import joblib
 import numpy as np
 
 # Load model
-model = joblib.load("models/resume_model.pkl")
-tfidf = joblib.load("models/tfidf.pkl")
-encoder = joblib.load("models/label_encoder.pkl")
+model = joblib.load("resume_model.pkl")
+tfidf = joblib.load("tfidf.pkl")
+encoder = joblib.load("label_encoder.pkl")
 
 
 def predict_job_role(resume_text):

@@ -1,4 +1,5 @@
 import streamlit as st
+from interview_questions import generate_interview_questions
 
 # --------------------------------
 # Page Configuration
@@ -417,54 +418,32 @@ if uploaded_file is not None:
     # Interview Questions
     # --------------------------------
 
-    st.markdown(
-        '<div class="section-title">🎤 AI Interview Questions</div>',
-        unsafe_allow_html=True
+st.divider()
+
+st.subheader("🎤 AI Interview Questions")
+
+if st.button("Generate Interview Questions"):
+
+    interview_questions = generate_interview_questions(
+        skills=skills,
+        resume_text=resume_text,
+        number_of_questions=10
     )
 
-    if st.button("🚀 Generate Interview Questions"):
-
-        questions = generate_interview_questions(
-            skills=skills,
-            resume_text=resume_text,
-            number_of_questions=10
-        )
-
-        st.session_state["interview_questions"] = questions
+    st.session_state["interview_questions"] = interview_questions
 
 
-    if "interview_questions" in st.session_state:
+if "interview_questions" in st.session_state:
 
-        questions = st.session_state["interview_questions"]
+    for i, item in enumerate(
+        st.session_state["interview_questions"],
+        start=1
+    ):
 
-        st.success(
-            f"✅ {len(questions)} interview questions generated!"
-        )
+        st.markdown(f"### Q{i}. {item['question']}")
 
-        for i, item in enumerate(questions, start=1):
+        st.caption(f"Related Skill: {item['skill']}")
 
-            question = item.get(
-                "question",
-                "Question not available"
-            )
-
-            skill = item.get(
-                "skill",
-                "General"
-            )
-
-            st.markdown(
-                f"""
-                <div class="question-card">
-                    <h4>🎯 Question {i}</h4>
-                    <p>{question}</p>
-                    <small>💡 Related Skill: {skill}</small>
-                </div>
-                """,
-                unsafe_allow_html=True
-            )
-
-    st.divider()
 
 
     # --------------------------------

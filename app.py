@@ -83,7 +83,7 @@ st.markdown("""
 # Imports
 # --------------------------------
 
-from utils.pdf_reader import extract_text_from_pdf
+from pdf_reader import extract_text_from_pdf
 from utils.skill_extractor import extract_skills
 from utils.resume_score import calculate_resume_score
 from utils.job_predictor import predict_job_role
